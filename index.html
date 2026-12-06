@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jelajah Seru Puisi Rakyat | Bahasa Indonesia Kelas VII SMP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <button id="btnSoundToggle" class="sound-toggle" title="Aktifkan/Matikan Efek Suara" aria-label="Suara">
+    🔊
+  </button>
+
+  <!-- ==================== A. HALAMAN PEMBUKA ==================== -->
+  <section id="welcomeScreen" class="screen active">
+    <div class="welcome-container">
+      <div class="badge-mapel">📚 Bahasa Indonesia • Kelas VII SMP</div>
+      <h1 class="main-title">Jelajah Seru <span>Puisi Rakyat</span></h1>
+      <p class="subtitle">Menyelami kearifan lokal, nasihat bijak, dan keindahan sastra warisan Nusantara!</p>
+
+      <div class="illustration-box">
+        <div class="illust-card">
+          <div class="illust-icon">🎋</div>
+          <strong>Pantun</strong>
+          <small>Sajak a-b-a-b</small>
+        </div>
+        <div class="illust-card">
+          <div class="illust-icon">📜</div>
+          <strong>Syair</strong>
+          <small>Sajak a-a-a-a</small>
+        </div>
+        <div class="illust-card">
+          <div class="illust-icon">💡</div>
+          <strong>Gurindam</strong>
+          <small>Sajak a-a (2 Baris)</small>
+        </div>
+      </div>
+
+      <form id="studentForm" class="login-card">
+        <h3>👋 Yuk, Kenalan Dulu!</h3>
+        <div class="form-group">
+          <label for="studentName">Nama Lengkap Peserta Didik</label>
+          <input type="text" id="studentName" placeholder="Contoh: Ahmad Fauzan" required autocomplete="off" />
+        </div>
+        <div class="form-group">
+          <label for="studentClass">Kelas</label>
+          <select id="studentClass" required>
+            <option value="">-- Pilih Kelas --</option>
+            <option value="VII-A">VII-A</option>
+            <option value="VII-B">VII-B</option>
+            <option value="VII-C">VII-C</option>
+            <option value="VII-D">VII-D</option>
+            <option value="VII-E">VII-E</option>
+            <option value="VII-F">VII-F</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block">
+          🚀 MULAI BELAJAR
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== DASHBOARD UTAMA ==================== -->
+  <div id="mainApp" class="app-wrapper hidden">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="logo-emoji">📖</span>
+        <div>
+          <h2>Jelajah Seru Puisi Rakyat</h2>
+          <small>Bahasa Indonesia Kelas VII SMP</small>
+        </div>
+      </div>
+      <div class="user-pill">
+        <span id="displayStudentInfo">👤 Siswa | VII</span>
+        <button id="btnChangeUser" class="btn-mini" title="Ganti Nama">Ganti</button>
+      </div>
+    </header>
+
+    <nav class="nav-menu" aria-label="Menu Pembelajaran">
+      <button class="nav-btn active" data-target="tabTujuan">🎯 Tujuan</button>
+      <button class="nav-btn" data-target="tabApersepsi">🎬 Apersepsi</button>
+      <button class="nav-btn" data-target="tabMateri">📚 Materi</button>
+      <button class="nav-btn" data-target="tabPermainan">🎮 Permainan</button>
+      <button class="nav-btn" data-target="tabKuis">📝 Kuis Evaluasi</button>
+      <button class="nav-btn" data-target="tabRefleksi">🪞 Refleksi</button>
+    </nav>
+
+    <main class="content-area">
+      <!-- ==================== B. TUJUAN PEMBELAJARAN ==================== -->
+      <section id="tabTujuan" class="tab-panel active">
+        <div class="card hero-card">
+          <h2>🎯 Tujuan Pembelajaran</h2>
+          <p class="cp-box"><strong>Capaian Pembelajaran:</strong> Peserta didik memahami Puisi Rakyat.</p>
+          <p>Setelah mengikuti kegiatan belajar pada media ini, kamu diharapkan mampu:</p>
+          <ul class="goal-list">
+            <li><span class="num">1</span> Menjelaskan pengertian puisi rakyat dengan bahasa sendiri.</li>
+            <li><span class="num">2</span> Mengidentifikasi jenis-jenis puisi rakyat (pantun, syair, dan gurindam).</li>
+            <li><span class="num">3</span> Menjelaskan ciri-ciri pantun, syair, dan gurindam secara tepat.</li>
+            <li><span class="num">4</span> Membedakan struktur dan pola persajakan (rima) puisi rakyat.</li>
+            <li><span class="num">5</span> Menentukan pesan moral atau amanat yang terkandung dalam puisi rakyat.</li>
+          </ul>
+          <div class="action-footer">
+            <button class="btn btn-primary" onclick="switchTab('tabApersepsi')">Lanjut ke Apersepsi ➡️</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== D. APERSEPSI ==================== -->
+      <section id="tabApersepsi" class="tab-panel">
+        <div class="card">
+          <h2>🎬 Apersepsi: Mengapa Harus Berpuisi Rakyat?</h2>
+          <div class="apersepsi-banner">
+            <div class="pemantik-box">
+              <h4>🤔 Pertanyaan Pemantik:</h4>
+              <p>"Pernahkah kalian mendengar pantun nasihat? Mengapa orang dahulu menyampaikan pesan melalui pantun?"</p>
+            </div>
+            <p class="explain-text">
+              Orang-orang bijak zaman dahulu sangat menjaga kesantunan. Daripada menegur secara langsung yang bisa menyinggung perasaan, mereka membungkus nasihat dalam untaian kata berirama indah agar mudah diingat, menyenangkan didengar, dan menyentuh hati.
+            </p>
+          </div>
+
+          <div class="challenge-box">
+            <h3>🔍 Tebak Makna Pantun Berikut!</h3>
+            <blockquote class="poem-quote">
+              Pergi ke pasar membeli talas,<br>
+              Jangan lupa membeli kedondong.<br>
+              Jangan jadi anak pemalas,<br>
+              Nanti masa depanmu melompong.
+            </blockquote>
+            <p><strong>Menurutmu, apa amanat (pesan) dari pantun di atas?</strong></p>
+            <div class="apersepsi-options" id="apersepsiOptions">
+              <button class="opt-btn" onclick="checkApersepsi(this, false)">A. Kita harus rajin berbelanja buah-buahan di pasar.</button>
+              <button class="opt-btn" onclick="checkApersepsi(this, true)">B. Kita tidak boleh bermalas-malasan agar masa depan cerah.</button>
+              <button class="opt-btn" onclick="checkApersepsi(this, false)">C. Buah talas dan kedondong sangat baik untuk kesehatan.</button>
+            </div>
+            <div id="apersepsiFeedback" class="feedback-msg hidden"></div>
+          </div>
+
+          <div class="action-footer">
+            <button class="btn btn-secondary" onclick="switchTab('tabTujuan')">⬅️ Sebelumnya</button>
+            <button class="btn btn-primary" onclick="switchTab('tabMateri')">Pelajari Materi ➡️</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== C. MENU MATERI PEMBELAJARAN ==================== -->
+      <section id="tabMateri" class="tab-panel">
+        <div class="card">
+          <h2>📚 Materi Pembelajaran Puisi Rakyat</h2>
+          <p>Klik setiap topik di bawah ini untuk mempelajari keunikan masing-masing puisi rakyat!</p>
+
+          <div class="materi-pills">
+            <button class="pill-btn active" onclick="showMateri(0, this)">1. Pengertian</button>
+            <button class="pill-btn" onclick="showMateri(1, this)">2. Pantun</button>
+            <button class="pill-btn" onclick="showMateri(2, this)">3. Syair</button>
+            <button class="pill-btn" onclick="showMateri(3, this)">4. Gurindam</button>
+            <button class="pill-btn" onclick="showMateri(4, this)">5. Perbedaan</button>
+          </div>
+
+          <div id="materiContent" class="materi-body"></div>
+
+          <div class="action-footer">
+            <button class="btn btn-secondary" onclick="switchTab('tabApersepsi')">⬅️ Sebelumnya</button>
+            <button class="btn btn-primary" onclick="switchTab('tabPermainan')">Coba Permainan Seru 🎮</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== E. PERMAINAN INTERAKTIF ==================== -->
+      <section id="tabPermainan" class="tab-panel">
+        <div class="card">
+          <h2>🎮 Arena Permainan Interaktif</h2>
+          <p>Uji pemahamanmu lewat 3 permainan seru sebelum masuk ke evaluasi akhir!</p>
+
+          <div class="game-selector">
+            <button class="game-tab active" onclick="selectGame(1, this)">1️⃣ Tebak Jenis Puisi</button>
+            <button class="game-tab" onclick="selectGame(2, this)">2️⃣ Pasangkan Ciri-Ciri</button>
+            <button class="game-tab" onclick="selectGame(3, this)">3️⃣ Lengkapi Pantun</button>
+          </div>
+
+          <!-- GAME 1 -->
+          <div id="game1Box" class="game-panel active">
+            <div class="game-header">
+              <span>Soal <strong id="g1Index">1</strong>/5</span>
+              <span class="score-badge">Skor: <strong id="g1Score">0</strong></span>
+            </div>
+            <div class="poem-display" id="g1Poem"></div>
+            <div class="game-btn-group" id="g1Choices">
+              <button class="btn-choice" onclick="answerGame1('Pantun')">🎋 Pantun</button>
+              <button class="btn-choice" onclick="answerGame1('Syair')">📜 Syair</button>
+              <button class="btn-choice" onclick="answerGame1('Gurindam')">💡 Gurindam</button>
+            </div>
+            <div id="g1Feedback" class="feedback-msg hidden"></div>
+            <div class="game-controls">
+              <button id="g1NextBtn" class="btn btn-primary hidden" onclick="nextGame1()">Soal Berikutnya ➡️</button>
+              <button class="btn btn-outline" onclick="initGame1()">🔄 Ulangi Permainan</button>
+            </div>
+          </div>
+
+          <!-- GAME 2 -->
+          <div id="game2Box" class="game-panel hidden">
+            <div class="game-header">
+              <span>Pilih pasangan yang sesuai antara Ciri dan Jenis Puisi!</span>
+              <span class="score-badge">Skor: <strong id="g2Score">0</strong>/5</span>
+            </div>
+            <div id="g2List" class="match-list"></div>
+            <div id="g2Feedback" class="feedback-msg hidden"></div>
+            <div class="game-controls">
+              <button class="btn btn-primary" onclick="checkGame2()">✅ Periksa Jawaban</button>
+              <button class="btn btn-outline" onclick="initGame2()">🔄 Ulangi Permainan</button>
+            </div>
+          </div>
+
+          <!-- GAME 3 -->
+          <div id="game3Box" class="game-panel hidden">
+            <div class="game-header">
+              <span>Pantun <strong id="g3Index">1</strong>/4</span>
+              <span class="score-badge">Skor: <strong id="g3Score">0</strong></span>
+            </div>
+            <div class="poem-display" id="g3Poem"></div>
+            <div id="g3Choices" class="vertical-choices"></div>
+            <div id="g3Feedback" class="feedback-msg hidden"></div>
+            <div class="game-controls">
+              <button id="g3NextBtn" class="btn btn-primary hidden" onclick="nextGame3()">Pantun Berikutnya ➡️</button>
+              <button class="btn btn-outline" onclick="initGame3()">🔄 Ulangi Permainan</button>
+            </div>
+          </div>
+
+          <div class="action-footer">
+            <button class="btn btn-secondary" onclick="switchTab('tabMateri')">⬅️ Kembali ke Materi</button>
+            <button class="btn btn-primary" onclick="switchTab('tabKuis')">Mulai Kuis Evaluasi 📝</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== F & H. KUIS EVALUASI & HASIL BELAJAR ==================== -->
+      <section id="tabKuis" class="tab-panel">
+        <div id="quizContainer" class="card">
+          <div class="quiz-top">
+            <h2>📝 Kuis Evaluasi Puisi Rakyat</h2>
+            <span class="progress-pill">Soal <span id="qNumber">1</span> dari 10</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div id="quizProgressFill" class="progress-bar-fill" style="width: 10%;"></div>
+          </div>
+
+          <div id="quizQuestionBox" class="question-card">
+            <div id="qText" class="q-text"></div>
+            <div id="qOptions" class="options-grid"></div>
+          </div>
+
+          <div id="qExplanationBox" class="explanation-box hidden">
+            <h4 id="qResultStatus"></h4>
+            <p id="qExplanationText"></p>
+            <button id="btnNextQuestion" class="btn btn-primary" onclick="nextQuestion()">Lanjut Soal Berikutnya ➡️</button>
+          </div>
+        </div>
+
+        <!-- HALAMAN HASIL BELAJAR + REKAP TABEL & UNDUH CSV -->
+        <div id="resultContainer" class="card result-card hidden">
+          <div class="result-header">
+            <div class="trophy-icon" id="resTrophy">🏆</div>
+            <h2>Hasil Evaluasi Belajar</h2>
+            <p id="resStudentMeta" class="student-meta"></p>
+          </div>
+
+          <div class="score-summary-grid">
+            <div class="stat-box correct">
+              <span>Jawaban Benar</span>
+              <strong id="resCorrect">0</strong>
+            </div>
+            <div class="stat-box wrong">
+              <span>Jawaban Salah</span>
+              <strong id="resWrong">0</strong>
+            </div>
+            <div class="stat-box total">
+              <span>Nilai Akhir</span>
+              <strong id="resScore">0</strong>
+            </div>
+            <div class="stat-box grade">
+              <span>Predikat</span>
+              <strong id="resPredicate">-</strong>
+            </div>
+          </div>
+
+          <div id="resMotivation" class="motivation-banner"></div>
+
+          <div id="syncStatusBox" class="sync-status ok">
+            ✅ Nilai tersimpan otomatis ke rekapitulasi perangkat ini!
+          </div>
+
+          <div class="result-actions">
+            <button class="btn btn-outline" onclick="restartQuiz()">🔄 ULANGI KUIS</button>
+            <button class="btn btn-primary" onclick="switchTab('tabRefleksi')">Lanjut ke Refleksi 🪞</button>
+            <button class="btn btn-secondary" onclick="switchTab('tabTujuan')">🏠 KEMBALI KE MENU</button>
+          </div>
+
+          <!-- Tabel Rekap Nilai Siswa (Bisa Diunduh ke CSV/Excel) -->
+          <div class="challenge-box" style="margin-top: 28px; text-align: left;">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+              <h3>📊 Rekapitulasi Nilai Peserta Didik</h3>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-primary" onclick="downloadRecapCSV()">⬇️ Unduh Rekap (.CSV)</button>
+                <button class="btn btn-secondary" onclick="clearRecapData()">🗑️ Hapus Rekap</button>
+              </div>
+            </div>
+            <p style="font-size:0.9rem; color:#64748b; margin-bottom:12px;">
+              File <strong>.CSV</strong> dapat langsung dibuka di Microsoft Excel maupun Google Spreadsheet.
+            </p>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>No.</th>
+                    <th>Nama Siswa</th>
+                    <th>Kelas</th>
+                    <th>Benar</th>
+                    <th>Salah</th>
+                    <th>Nilai</th>
+                    <th>Predikat</th>
+                  </tr>
+                </thead>
+                <tbody id="recapTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== I. REFLEKSI PEMBELAJARAN ==================== -->
+      <section id="tabRefleksi" class="tab-panel">
+        <div class="card">
+          <h2>🪞 Refleksi Pembelajaran</h2>
+          <p>Tuliskan pengalaman dan pemahamanmu setelah menjelajahi dunia Puisi Rakyat hari ini!</p>
+
+          <form id="reflectionForm" class="reflection-list">
+            <div class="ref-item">
+              <label for="ref1">1. Apa hal baru yang kamu pelajari hari ini?</label>
+              <textarea id="ref1" rows="3" placeholder="Tuliskan jawabanmu di sini..." required></textarea>
+            </div>
+            <div class="ref-item">
+              <label for="ref2">2. Apa perbedaan pantun, syair, dan gurindam menurut pemahamanmu?</label>
+              <textarea id="ref2" rows="3" placeholder="Tuliskan jawabanmu di sini..." required></textarea>
+            </div>
+            <div class="ref-item">
+              <label for="ref3">3. Bagaimana puisi rakyat dapat mengajarkan nilai kebaikan dalam kehidupan?</label>
+              <textarea id="ref3" rows="3" placeholder="Tuliskan jawabanmu di sini..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">💾 Simpan Refleksi Saya</button>
+          </form>
+
+          <div id="reflectionSaved" class="feedback-msg success hidden">
+            🌟 Terima kasih! Refleksimu telah tersimpan. Teruslah mencintai sastra dan budaya Indonesia!
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Media Pembelajaran Interaktif • Bahasa Indonesia Kelas VII SMP • Kurikulum Merdeka</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
